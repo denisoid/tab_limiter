@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Tab Limiter Options</title>
+    <title data-i18n="optionsTitle">Tab Limiter Options</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
 
@@ -12,7 +12,7 @@
     >
     <style>
         body {
-            max-width: 500px;
+            max-width: 600px;
             margin: 0 auto;
         }
 
@@ -20,6 +20,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
         input[type="number"] {
@@ -52,8 +53,8 @@
             width: 2.2em;
             text-align: center;
             margin: 0;
-            padding-left: 5px;
-            padding-right: 5px;
+            padding-inline-start: 5px;
+            padding-inline-end: 5px;
             border-radius: 0;
             border-left: 0;
             border-right: 0;
@@ -92,25 +93,31 @@
 
         table {
             margin-top: 0;
+            table-layout: fixed;
+            width: 100%;
+            font-size: 0.875rem;
         }
 
         td, th {
-            padding-left: 10px;
-            padding-right: 10px;
+            padding-inline-start: 10px;
+            padding-inline-end: 10px;
         }
 
         tr td:first-child, tr th:first-child {
-            padding-left: 0
+            padding-inline-start: 0
         }
 
         tr td:last-child, tr th:last-child {
-            text-align: right;
-            padding-right: 0
+            text-align: end;
+            padding-inline-end: 0
         }
 
         table select {
             margin-bottom: 0;
-            width: auto;
+            width: 100%;
+            min-width: 0;
+            padding-inline-start: 8px;
+            padding-inline-end: 28px;
         }
 
         table button {
@@ -122,66 +129,103 @@
         [type=button] {
             margin-bottom: 0;
         }
+        table td:first-child { overflow-wrap: anywhere; }
+        table :is(select, input, button) { font-size: inherit; }
+        table .num-stepper button { padding-inline: 5px; }
+        table .num-stepper input[type="number"] { width: 2em; }
+        table button.secondary { padding-inline: 6px; }
+        .num-stepper { direction: ltr; }
+        .table-scroll { overflow-x: auto; }
     </style>
+    <script defer src="translations.js"></script>
+    <script defer src="i18n.js"></script>
     <script defer src="domain-rules.js"></script>
     <script defer src="options.js"></script>
 </head>
 <body>
 
 <main class="container">
-    <h1>Tab Limiter</h1>
+    <h1 data-i18n="extensionName" dir="ltr">Tab Limiter</h1>
+
+
 
 
     <div class="row">
-        <label for="total-limit" style="white-space: nowrap; margin: 0;">Global tab limit:</label>
+        <label for="total-limit" style="margin: 0;" data-i18n="globalLimit">Global tab limit:</label>
         <span id="total-limit"></span>
-        <span style="color: var(--pico-muted-color); font-size: 0.875em;">0 = unlimited</span>
+        <span style="color: var(--pico-muted-color); font-size: 0.875em;" data-i18n="unlimitedHint">0 = unlimited</span>
     </div>
 
     <fieldset>
-        <legend>Global behavior:</legend>
-        <label><input type="radio" name="limit-action" id="action-block" value="block"> Block new tab</label>
-        <label><input type="radio" name="limit-action" id="action-close-oldest" value="close_oldest"> Close oldest
-            tab</label>
+        <legend data-i18n="globalBehavior">Global behavior:</legend>
+        <label><input type="radio" name="limit-action" id="action-block" value="block"> <span data-i18n="blockNew">Block new tab</span></label>
+        <label><input type="radio" name="limit-action" id="action-close-oldest" value="close_oldest"> <span data-i18n="closeOldest">Close oldest tab</span></label>
     </fieldset>
 
 
     <hr>
 
     <fieldset>
-        <legend><h3>Add domain limit</h3></legend>
+        <legend><h3 data-i18n="addDomain">Add domain limit</h3></legend>
         <form id="domain-form" class="row">
-            <input type="text" id="domain" name="domain" placeholder="example.com">
-            <div class="num-stepper">
-                <button type="button">−</button>
-                <input type="number" id="max-tabs" name="max-tabs" min="1" value="1">
-                <button type="button">+</button>
+            <input type="text" id="domain" name="domain" placeholder="example.com" dir="ltr" data-i18n-aria="domain">
+            <div class="num-stepper" dir="ltr">
+                <button type="button" data-i18n-aria="decreaseValue">−</button>
+                <input type="number" id="max-tabs" name="max-tabs" min="1" value="1" data-i18n-aria="maxTabs">
+                <button type="button" data-i18n-aria="increaseValue">+</button>
             </div>
-            <button type="submit" style="width: auto; margin-bottom: 0;">+</button>
+            <button type="submit" data-i18n-aria="addRule" style="width: auto; margin-bottom: 0;">+</button>
         </form>
     </fieldset>
 
     <div id="domain-section" hidden>
-        <h2>Domains</h2>
+        <h2 data-i18n="domains">Domains</h2>
 
         <label>
             <input type="checkbox" id="show-badge">
-            Show badge (tabs left for current domain)
+            <span data-i18n="showBadge">Show badge (tabs left for current domain)</span>
         </label>
 
 
+        <div class="table-scroll">
         <table>
+            <colgroup>
+                <col>
+                <col style="width: 130px;">
+                <col style="width: 42%;">
+                <col style="width: 36px;">
+            </colgroup>
             <thead>
             <tr>
-                <th>Domain</th>
-                <th>Max tabs</th>
-                <th>Behavior</th>
+                <th data-i18n="domain">Domain</th>
+                <th data-i18n="maxTabs">Max tabs</th>
+                <th data-i18n="behavior">Behavior</th>
                 <th></th>
             </tr>
             </thead>
             <tbody id="domain-list"></tbody>
         </table>
+        </div>
     </div>
+    <hr>
+
+    <fieldset>
+        <legend><label for="language" data-i18n="language">Language</label></legend>
+        <select id="language">
+            <option value="" data-i18n="browserLanguage">Same as browser</option>
+            <option value="id" lang="id">Bahasa Indonesia</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Español</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="pt_BR" lang="pt-BR">Português (Brasil)</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="uk" lang="uk">Українська</option>
+            <option value="ar" lang="ar">العربية</option>
+            <option value="ja" lang="ja">日本語</option>
+        </select>
+        <p id="language-error" role="status" hidden></p>
+    </fieldset>
 </main>
 </body>
 </html>

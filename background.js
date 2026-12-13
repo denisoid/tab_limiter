@@ -1,9 +1,22 @@
-importScripts("domain-rules.js");
+importScripts("translations.js", "domain-rules.js");
 
 const actionApi = chrome.action || chrome.browserAction;
 
 function getUrlPatterns(domain) {
     return [`*://${domain}/*`, `*://*.${domain}/*`];
+}
+
+async function notifyLimit(message, substitutions) {
+    await I18n.ready;
+    const count = Array.isArray(substitutions) ? substitutions[1] : substitutions;
+    const plural = new Intl.PluralRules(I18n.language).select(Number(count));
+    const messageKey = plural === "other" ? message : `${message}_${plural}`;
+    await chrome.notifications.create({
+        type: "basic",
+        iconUrl: "favicon-32x32.png",
+        title: I18n.getMessage("extensionName"),
+        message: I18n.getMessage(messageKey, substitutions),
+    });
 }
 
 // null = use global
@@ -92,18 +105,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
                     chrome.tabs.remove(oldest.id).catch(() => {});
                 } else {
                     chrome.tabs.remove(tabId).catch(() => {});
-                    chrome.notifications.create({
-                        type: "basic",
-                        iconUrl: "favicon-32x32.png",
-                        title: "Tab Limiter",
-                        message:
-                            "You can open only " +
-                            maxTabs +
-                            " tab" +
-                            (maxTabs > 1 ? "s" : "") +
-                            " from " +
-                            domain,
-                    });
+                    notifyLimit("domainNotification", ["\u2068" + domain + "\u2069", String(maxTabs)]).catch(console.error);
                 }
             }
         }).catch(console.error);
@@ -127,17 +129,7 @@ chrome.tabs.onCreated.addListener((tab) => {
                     chrome.tabs.remove(oldest.id).catch(() => {});
                 } else {
                     chrome.tabs.remove(tab.id).catch(() => {});
-                    chrome.notifications.create({
-                        type: "basic",
-                        iconUrl: "favicon-32x32.png",
-                        title: "Tab Limiter",
-                        message:
-                            "Maximum " +
-                            totalLimit +
-                            " tab" +
-                            (totalLimit > 1 ? "s" : "") +
-                            " allowed globally",
-                    });
+                    notifyLimit("globalNotification", String(totalLimit)).catch(console.error);
                 }
             }
         });

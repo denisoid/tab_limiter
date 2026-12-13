@@ -49,5 +49,5 @@ function getDomainLimit(hostname, domains) {
 
 async function writeDomainRule(domain, changes) {
     const result = await chrome.runtime.sendMessage({type: "edit-domain-rule", domain, changes});
-    if (!result?.ok) throw new Error(result?.error || "Could not update the domain rule.");
+    if (!result?.ok) throw new Error(result?.error || I18n.getMessage("updateRuleError"));
 }

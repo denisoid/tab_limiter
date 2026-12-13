@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Limitez les onglets ouverts dans tout le navigateur et par site"
+  },
+  "optionsTitle": {
+    "message": "Paramètres de Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Onglets max."
+  },
+  "behavior": {
+    "message": "Action"
+  },
+  "useGlobal": {
+    "message": "Utiliser le réglage global"
+  },
+  "blockNew": {
+    "message": "Bloquer le nouvel onglet"
+  },
+  "closeOldest": {
+    "message": "Fermer le plus ancien"
+  },
+  "noLimit": {
+    "message": "Sans limite"
+  },
+  "allSettings": {
+    "message": "Tous les paramètres"
+  },
+  "domainLimit": {
+    "message": "Limite du domaine"
+  },
+  "decreaseLimit": {
+    "message": "Réduire la limite d’onglets"
+  },
+  "increaseLimit": {
+    "message": "Augmenter la limite d’onglets"
+  },
+  "removeLimit": {
+    "message": "Supprimer la limite d’onglets"
+  },
+  "setOne": {
+    "message": "Limiter à un onglet"
+  },
+  "settingsError": {
+    "message": "Impossible d’ouvrir les paramètres. Réessayez."
+  },
+  "saveError": {
+    "message": "Impossible d’enregistrer la modification. Réessayez."
+  },
+  "reloadError": {
+    "message": "Impossible de recharger la règle. Rouvrez la fenêtre de l’extension."
+  },
+  "loadError": {
+    "message": "Impossible de charger les paramètres du domaine. Rouvrez la fenêtre de l’extension."
+  },
+  "websitesOnly": {
+    "message": "Les limites par domaine sont disponibles sur les onglets de sites web."
+  },
+  "inheritedRule": {
+    "message": "Cette règle s’applique aussi à $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Limite globale d’onglets :"
+  },
+  "unlimitedHint": {
+    "message": "0 = sans limite"
+  },
+  "globalBehavior": {
+    "message": "Action globale :"
+  },
+  "addDomain": {
+    "message": "Ajouter une limite de domaine"
+  },
+  "domain": {
+    "message": "Domaine"
+  },
+  "domains": {
+    "message": "Domaines"
+  },
+  "globalShort": {
+    "message": "Globale"
+  },
+  "blockShort": {
+    "message": "Bloquer le nouveau"
+  },
+  "closeShort": {
+    "message": "Fermer le plus ancien"
+  },
+  "showBadge": {
+    "message": "Afficher le badge (onglets restants pour le domaine actuel)"
+  },
+  "restoreInherited": {
+    "message": "Rétablir la limite héritée"
+  },
+  "addRule": {
+    "message": "Ajouter une règle de domaine"
+  },
+  "removeRule": {
+    "message": "Supprimer la règle du domaine"
+  },
+  "decreaseValue": {
+    "message": "Diminuer la valeur"
+  },
+  "increaseValue": {
+    "message": "Augmenter la valeur"
+  },
+  "domainNotification": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglets de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglets dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Impossible de mettre à jour la règle du domaine."
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "browserLanguage": {
+    "message": "Comme le navigateur"
+  },
+  "domainNotification_zero": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglets de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglets dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglet de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglet dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglets de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglets dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglets de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglets dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Vous ne pouvez ouvrir que $COUNT$ onglets de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Vous pouvez ouvrir au maximum $COUNT$ onglets dans tout le navigateur.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

@@ -1,20 +1,42 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await pageLocalizationReady;
+    const languageSelect = document.getElementById("language");
+    const languageError = document.getElementById("language-error");
+    languageSelect.value = I18n.selection;
+    languageSelect.addEventListener("change", async () => {
+        languageSelect.disabled = true;
+        languageError.hidden = true;
+        try {
+            await chrome.storage.sync.set({language: languageSelect.value});
+        } catch (_) {
+            languageSelect.value = I18n.selection;
+            languageError.textContent = I18n.getMessage("saveError");
+            languageError.hidden = false;
+        } finally {
+            languageSelect.disabled = false;
+        }
+    });
+
     const domainForm = document.getElementById("domain-form");
     const domainList = document.getElementById("domain-list");
 
     function makeNumStepper(min, value, onChange) {
         const wrapper = document.createElement("div");
         wrapper.className = "num-stepper";
+        wrapper.dir = "ltr";
         const btnDec = document.createElement("button");
         btnDec.type = "button";
         btnDec.textContent = "−";
+        btnDec.setAttribute("aria-label", I18n.getMessage("decreaseValue"));
         const input = document.createElement("input");
         input.type = "number";
         input.min = String(min);
+        input.setAttribute("aria-label", I18n.getMessage(min === 0 ? "globalLimit" : "maxTabs"));
         input.value = String(value);
         const btnInc = document.createElement("button");
         btnInc.type = "button";
         btnInc.textContent = "+";
+        btnInc.setAttribute("aria-label", I18n.getMessage("increaseValue"));
         btnDec.addEventListener("click", () => { input.stepDown(); onChange(parseInt(input.value, 10)); });
         btnInc.addEventListener("click", () => { input.stepUp();   onChange(parseInt(input.value, 10)); });
         input.addEventListener("change",  () => { onChange(parseInt(input.value, 10)); });
@@ -99,10 +121,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const tdDomain = document.createElement("td");
             tdDomain.textContent = domain;
+            tdDomain.dir = "ltr";
 
             const tdTabs = document.createElement("td");
             if (cfg.maxTabs === 0) {
-                tdTabs.textContent = "No limit set";
+                tdTabs.textContent = I18n.getMessage("noLimit");
             } else {
                 tdTabs.appendChild(makeNumStepper(1, cfg.maxTabs, (val) => {
                     if (!Number.isFinite(val) || val < 1) return;
@@ -112,10 +135,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const tdAction = document.createElement("td");
             const select = document.createElement("select");
+            select.setAttribute("aria-label", I18n.getMessage("behavior"));
             [
-                {value: "", label: "Global"},
-                {value: LimitAction.BLOCK, label: "Block new"},
-                {value: LimitAction.CLOSE_OLDEST, label: "Close oldest"},
+                {value: "", label: I18n.getMessage("globalShort")},
+                {value: LimitAction.BLOCK, label: I18n.getMessage("blockShort")},
+                {value: LimitAction.CLOSE_OLDEST, label: I18n.getMessage("closeShort")},
             ].forEach(({value, label}) => {
                 const opt = document.createElement("option");
                 opt.value = value;
@@ -134,7 +158,8 @@ document.addEventListener("DOMContentLoaded", () => {
             removeButton.type = "button";
             removeButton.className = "secondary";
             removeButton.textContent = "×";
-            if (cfg.maxTabs === 0) removeButton.title = "Restore inherited limit";
+            removeButton.setAttribute("aria-label", I18n.getMessage(cfg.maxTabs === 0 ? "restoreInherited" : "removeRule"));
+            if (cfg.maxTabs === 0) removeButton.title = I18n.getMessage("restoreInherited");
             removeButton.addEventListener("click", () => {
                 writeDomainRule(domain, null).then(refreshDomainList).catch(console.error);
             });

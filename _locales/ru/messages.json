@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Ограничивайте число открытых вкладок во всём браузере и для отдельных сайтов"
+  },
+  "optionsTitle": {
+    "message": "Настройки Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Максимум вкладок"
+  },
+  "behavior": {
+    "message": "Действие"
+  },
+  "useGlobal": {
+    "message": "Общее действие"
+  },
+  "blockNew": {
+    "message": "Блокировать новую"
+  },
+  "closeOldest": {
+    "message": "Закрывать старую"
+  },
+  "noLimit": {
+    "message": "Без лимита"
+  },
+  "allSettings": {
+    "message": "Все настройки"
+  },
+  "domainLimit": {
+    "message": "Лимит для домена"
+  },
+  "decreaseLimit": {
+    "message": "Уменьшить лимит вкладок"
+  },
+  "increaseLimit": {
+    "message": "Увеличить лимит вкладок"
+  },
+  "removeLimit": {
+    "message": "Убрать лимит вкладок"
+  },
+  "setOne": {
+    "message": "Установить лимит в одну вкладку"
+  },
+  "settingsError": {
+    "message": "Не удалось открыть настройки. Попробуйте ещё раз."
+  },
+  "saveError": {
+    "message": "Не удалось сохранить изменение. Попробуйте ещё раз."
+  },
+  "reloadError": {
+    "message": "Не удалось обновить правило. Откройте всплывающее окно заново."
+  },
+  "loadError": {
+    "message": "Не удалось загрузить настройки домена. Откройте всплывающее окно заново."
+  },
+  "websitesOnly": {
+    "message": "Лимиты доменов доступны на вкладках с веб-сайтами."
+  },
+  "inheritedRule": {
+    "message": "Это правило также действует для $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Общий лимит вкладок:"
+  },
+  "unlimitedHint": {
+    "message": "0 = без лимита"
+  },
+  "globalBehavior": {
+    "message": "Общее действие:"
+  },
+  "addDomain": {
+    "message": "Добавить лимит для домена"
+  },
+  "domain": {
+    "message": "Домен"
+  },
+  "domains": {
+    "message": "Домены"
+  },
+  "globalShort": {
+    "message": "Общее"
+  },
+  "blockShort": {
+    "message": "Блокировать"
+  },
+  "closeShort": {
+    "message": "Закрыть старую"
+  },
+  "showBadge": {
+    "message": "Показывать индикатор (остаток вкладок для текущего домена)"
+  },
+  "restoreInherited": {
+    "message": "Восстановить унаследованный лимит"
+  },
+  "addRule": {
+    "message": "Добавить правило для домена"
+  },
+  "removeRule": {
+    "message": "Удалить правило для домена"
+  },
+  "decreaseValue": {
+    "message": "Уменьшить значение"
+  },
+  "increaseValue": {
+    "message": "Увеличить значение"
+  },
+  "domainNotification": {
+    "message": "Можно открыть только $COUNT$ вкладки сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Не удалось обновить правило для домена."
+  },
+  "language": {
+    "message": "Язык"
+  },
+  "browserLanguage": {
+    "message": "Как в браузере"
+  },
+  "domainNotification_zero": {
+    "message": "Можно открыть только $COUNT$ вкладки сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Можно открыть только $COUNT$ вкладку сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Можно открыть только $COUNT$ вкладки сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Можно открыть только $COUNT$ вкладки сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладок.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Можно открыть только $COUNT$ вкладок сайта $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Во всём браузере можно открыть не больше $COUNT$ вкладок.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

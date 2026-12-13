@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Limit open tabs globally and per website"
+  },
+  "optionsTitle": {
+    "message": "Tab Limiter Options"
+  },
+  "maxTabs": {
+    "message": "Max tabs"
+  },
+  "behavior": {
+    "message": "Behavior"
+  },
+  "useGlobal": {
+    "message": "Use global setting"
+  },
+  "blockNew": {
+    "message": "Block new tab"
+  },
+  "closeOldest": {
+    "message": "Close oldest tab"
+  },
+  "noLimit": {
+    "message": "No limit set"
+  },
+  "allSettings": {
+    "message": "All settings"
+  },
+  "domainLimit": {
+    "message": "Domain limit"
+  },
+  "decreaseLimit": {
+    "message": "Decrease tab limit"
+  },
+  "increaseLimit": {
+    "message": "Increase tab limit"
+  },
+  "removeLimit": {
+    "message": "Remove tab limit"
+  },
+  "setOne": {
+    "message": "Set limit to one tab"
+  },
+  "settingsError": {
+    "message": "Could not open settings. Try again."
+  },
+  "saveError": {
+    "message": "Could not save the change. Try again."
+  },
+  "reloadError": {
+    "message": "Could not reload the rule. Reopen the popup to try again."
+  },
+  "loadError": {
+    "message": "Could not load the domain settings. Reopen the popup to try again."
+  },
+  "websitesOnly": {
+    "message": "Domain limits are available on website tabs."
+  },
+  "inheritedRule": {
+    "message": "This rule also applies to $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Global tab limit:"
+  },
+  "unlimitedHint": {
+    "message": "0 = unlimited"
+  },
+  "globalBehavior": {
+    "message": "Global behavior:"
+  },
+  "addDomain": {
+    "message": "Add domain limit"
+  },
+  "domain": {
+    "message": "Domain"
+  },
+  "domains": {
+    "message": "Domains"
+  },
+  "globalShort": {
+    "message": "Global"
+  },
+  "blockShort": {
+    "message": "Block new"
+  },
+  "closeShort": {
+    "message": "Close oldest"
+  },
+  "showBadge": {
+    "message": "Show badge (tabs left for current domain)"
+  },
+  "restoreInherited": {
+    "message": "Restore inherited limit"
+  },
+  "addRule": {
+    "message": "Add domain rule"
+  },
+  "removeRule": {
+    "message": "Remove domain rule"
+  },
+  "decreaseValue": {
+    "message": "Decrease value"
+  },
+  "increaseValue": {
+    "message": "Increase value"
+  },
+  "domainNotification": {
+    "message": "You can open only $COUNT$ tabs from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Maximum $COUNT$ tabs allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Could not update the domain rule."
+  },
+  "language": {
+    "message": "Language"
+  },
+  "browserLanguage": {
+    "message": "Same as browser"
+  },
+  "domainNotification_zero": {
+    "message": "You can open only $COUNT$ tabs from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Maximum $COUNT$ tabs allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "You can open only $COUNT$ tab from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Maximum $COUNT$ tab allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "You can open only $COUNT$ tabs from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Maximum $COUNT$ tabs allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "You can open only $COUNT$ tabs from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Maximum $COUNT$ tabs allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "You can open only $COUNT$ tabs from $DOMAIN$",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Maximum $COUNT$ tabs allowed globally",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

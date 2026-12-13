@@ -1,0 +1,227 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "حدّد عدد علامات التبويب المفتوحة في المتصفح ولكل موقع"
+  },
+  "optionsTitle": {
+    "message": "إعدادات Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "أقصى عدد"
+  },
+  "behavior": {
+    "message": "الإجراء"
+  },
+  "useGlobal": {
+    "message": "استخدام الإعداد العام"
+  },
+  "blockNew": {
+    "message": "حظر علامة تبويب جديدة"
+  },
+  "closeOldest": {
+    "message": "إغلاق الأقدم"
+  },
+  "noLimit": {
+    "message": "بلا حد"
+  },
+  "allSettings": {
+    "message": "جميع الإعدادات"
+  },
+  "domainLimit": {
+    "message": "حد علامات التبويب للنطاق"
+  },
+  "decreaseLimit": {
+    "message": "تقليل حد علامات التبويب"
+  },
+  "increaseLimit": {
+    "message": "زيادة حد علامات التبويب"
+  },
+  "removeLimit": {
+    "message": "إزالة حد علامات التبويب"
+  },
+  "setOne": {
+    "message": "تعيين الحد إلى علامة تبويب واحدة"
+  },
+  "settingsError": {
+    "message": "تعذّر فتح الإعدادات. حاول مرة أخرى."
+  },
+  "saveError": {
+    "message": "تعذّر حفظ التغيير. حاول مرة أخرى."
+  },
+  "reloadError": {
+    "message": "تعذّر إعادة تحميل القاعدة. أعد فتح النافذة المنبثقة للمحاولة مجددًا."
+  },
+  "loadError": {
+    "message": "تعذّر تحميل إعدادات النطاق. أعد فتح النافذة المنبثقة للمحاولة مجددًا."
+  },
+  "websitesOnly": {
+    "message": "تتوفر حدود النطاقات في علامات تبويب المواقع الإلكترونية."
+  },
+  "inheritedRule": {
+    "message": "تنطبق هذه القاعدة أيضًا على $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "الحد العام لعلامات التبويب:"
+  },
+  "unlimitedHint": {
+    "message": "0 = بلا حد"
+  },
+  "globalBehavior": {
+    "message": "الإجراء العام:"
+  },
+  "addDomain": {
+    "message": "إضافة حد لنطاق"
+  },
+  "domain": {
+    "message": "النطاق"
+  },
+  "domains": {
+    "message": "النطاقات"
+  },
+  "globalShort": {
+    "message": "العام"
+  },
+  "blockShort": {
+    "message": "حظر الجديدة"
+  },
+  "closeShort": {
+    "message": "إغلاق الأقدم"
+  },
+  "showBadge": {
+    "message": "إظهار الشارة (علامات التبويب المتبقية للنطاق الحالي)"
+  },
+  "restoreInherited": {
+    "message": "استعادة الحد الموروث"
+  },
+  "addRule": {
+    "message": "إضافة قاعدة للنطاق"
+  },
+  "removeRule": {
+    "message": "حذف قاعدة النطاق"
+  },
+  "decreaseValue": {
+    "message": "تقليل القيمة"
+  },
+  "increaseValue": {
+    "message": "زيادة القيمة"
+  },
+  "domainNotification": {
+    "message": "يمكنك فتح $COUNT$ علامة تبويب فقط من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "يمكنك فتح $COUNT$ علامة تبويب فقط في المتصفح بأكمله.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "تعذّر تحديث قاعدة النطاق."
+  },
+  "language": {
+    "message": "اللغة"
+  },
+  "browserLanguage": {
+    "message": "مثل لغة المتصفح"
+  },
+  "domainNotification_zero": {
+    "message": "لا يمكنك فتح أي علامات تبويب من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "لا يمكنك فتح أي علامات تبويب في المتصفح."
+  },
+  "domainNotification_one": {
+    "message": "يمكنك فتح علامة تبويب واحدة فقط من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "يمكنك فتح علامة تبويب واحدة فقط في المتصفح بأكمله."
+  },
+  "domainNotification_two": {
+    "message": "يمكنك فتح علامتي تبويب فقط من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "يمكنك فتح علامتي تبويب فقط في المتصفح بأكمله."
+  },
+  "domainNotification_few": {
+    "message": "يمكنك فتح $COUNT$ علامات تبويب فقط من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "يمكنك فتح $COUNT$ علامات تبويب فقط في المتصفح بأكمله.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "يمكنك فتح $COUNT$ علامة تبويب فقط من $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "يمكنك فتح $COUNT$ علامة تبويب فقط في المتصفح بأكمله.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

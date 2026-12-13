@@ -20,7 +20,7 @@ document.getElementById("options").addEventListener("click", async event => {
         await chrome.runtime.openOptionsPage();
         window.close();
     } catch (_) {
-        error.textContent = "Could not open settings. Try again.";
+        error.textContent = I18n.getMessage("settingsError");
     }
 });
 
@@ -31,13 +31,13 @@ async function refreshRule() {
     domain = rule?.domain || hostname;
 
     domainLabel.textContent = domain;
-    message.textContent = domain === hostname ? "" : `This rule also applies to ${hostname}.`;
+    message.textContent = domain === hostname ? "" : I18n.getMessage("inheritedRule", "\u2068" + hostname + "\u2069");
     maxTabs.value = rule?.maxTabs ?? "";
     maxTabs.hidden = decrease.hidden = behavior.hidden = !rule;
     unlimited.hidden = Boolean(rule);
     action.value = rule?.action ?? "";
-    decrease.setAttribute("aria-label", rule?.maxTabs === 1 ? "Remove tab limit" : "Decrease tab limit");
-    increase.setAttribute("aria-label", rule ? "Increase tab limit" : "Set limit to one tab");
+    decrease.setAttribute("aria-label", I18n.getMessage(rule?.maxTabs === 1 ? "removeLimit" : "decreaseLimit"));
+    increase.setAttribute("aria-label", I18n.getMessage(rule ? "increaseLimit" : "setOne"));
     editor.hidden = false;
 }
 
@@ -52,7 +52,7 @@ function editRule(getChanges) {
         try {
             await writeDomainRule(target, changes);
         } catch (_) {
-            error.textContent = "Could not save the change. Try again.";
+            error.textContent = I18n.getMessage("saveError");
             maxTabs.value = rule?.maxTabs ?? "";
             action.value = rule?.action ?? "";
             return;
@@ -63,7 +63,7 @@ function editRule(getChanges) {
             if (focus === decrease && decrease.hidden) increase.focus();
         } catch (_) {
             editor.hidden = true;
-            error.textContent = "Could not reload the rule. Reopen the popup to try again.";
+            error.textContent = I18n.getMessage("reloadError");
         }
     });
 }
@@ -88,16 +88,17 @@ action.addEventListener("change", () => {
 
 async function initPopup() {
     try {
+        await pageLocalizationReady;
         const [tab] = await chrome.tabs.query({active: true, currentWindow: true});
         const url = tab?.url || "";
         hostname = /^https?:\/\//i.test(url) && normalizeHostnameFromUrl(url);
         if (hostname) {
             await refreshRule();
         } else {
-            message.textContent = "Domain limits are available on website tabs.";
+            message.textContent = I18n.getMessage("websitesOnly");
         }
     } catch (_) {
-        error.textContent = "Could not load the domain settings. Reopen the popup to try again.";
+        error.textContent = I18n.getMessage("loadError");
     }
 }
 

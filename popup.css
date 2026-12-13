@@ -46,6 +46,7 @@ h1 {
 #domain {
     font-size: 15px;
     overflow-wrap: anywhere;
+    text-align: start;
 }
 
 .domain-field {
@@ -53,10 +54,12 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .num-stepper {
     display: flex;
+    flex-shrink: 0;
 }
 
 button, input, select, #unlimited {
@@ -76,23 +79,27 @@ button, select {
 
 #behavior {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
 }
 
 #action {
     appearance: none;
     padding-inline-end: 30px;
+    width: 100%;
 }
 
 #behavior::after {
     content: "";
     position: absolute;
     inset-inline-end: 12px;
-    inset-block-start: 50%;
+    inset-block-end: 14px;
     width: 6px;
     height: 6px;
     border: solid var(--muted);
     border-width: 0 1.5px 1.5px 0;
-    transform: translateY(-70%) rotate(45deg);
+    transform: rotate(45deg);
     pointer-events: none;
 }
 

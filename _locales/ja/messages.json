@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "ブラウザ全体とサイトごとに開けるタブ数を制限"
+  },
+  "optionsTitle": {
+    "message": "Tab Limiter の設定"
+  },
+  "maxTabs": {
+    "message": "タブ数の上限"
+  },
+  "behavior": {
+    "message": "上限時の動作"
+  },
+  "useGlobal": {
+    "message": "全体設定を使用"
+  },
+  "blockNew": {
+    "message": "新しいタブをブロック"
+  },
+  "closeOldest": {
+    "message": "最も古いタブを閉じる"
+  },
+  "noLimit": {
+    "message": "制限なし"
+  },
+  "allSettings": {
+    "message": "すべての設定"
+  },
+  "domainLimit": {
+    "message": "ドメインのタブ数制限"
+  },
+  "decreaseLimit": {
+    "message": "タブ数の上限を減らす"
+  },
+  "increaseLimit": {
+    "message": "タブ数の上限を増やす"
+  },
+  "removeLimit": {
+    "message": "タブ数の制限を解除"
+  },
+  "setOne": {
+    "message": "上限を1タブに設定"
+  },
+  "settingsError": {
+    "message": "設定を開けませんでした。もう一度お試しください。"
+  },
+  "saveError": {
+    "message": "変更を保存できませんでした。もう一度お試しください。"
+  },
+  "reloadError": {
+    "message": "ルールを再読み込みできませんでした。ポップアップを開き直してください。"
+  },
+  "loadError": {
+    "message": "ドメインの設定を読み込めませんでした。ポップアップを開き直してください。"
+  },
+  "websitesOnly": {
+    "message": "ドメインの制限はウェブサイトのタブで設定できます。"
+  },
+  "inheritedRule": {
+    "message": "このルールは $DOMAIN$ にも適用されます。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "全体のタブ数上限:"
+  },
+  "unlimitedHint": {
+    "message": "0 = 制限なし"
+  },
+  "globalBehavior": {
+    "message": "全体の動作:"
+  },
+  "addDomain": {
+    "message": "ドメインの制限を追加"
+  },
+  "domain": {
+    "message": "ドメイン"
+  },
+  "domains": {
+    "message": "ドメイン一覧"
+  },
+  "globalShort": {
+    "message": "全体設定"
+  },
+  "blockShort": {
+    "message": "新規をブロック"
+  },
+  "closeShort": {
+    "message": "最も古いタブを閉じる"
+  },
+  "showBadge": {
+    "message": "バッジを表示（現在のドメインで開ける残りのタブ数）"
+  },
+  "restoreInherited": {
+    "message": "親ドメインの制限を復元"
+  },
+  "addRule": {
+    "message": "ドメインのルールを追加"
+  },
+  "removeRule": {
+    "message": "ドメインのルールを削除"
+  },
+  "decreaseValue": {
+    "message": "値を減らす"
+  },
+  "increaseValue": {
+    "message": "値を増やす"
+  },
+  "domainNotification": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "ドメインのルールを更新できませんでした。"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "browserLanguage": {
+    "message": "ブラウザと同じ"
+  },
+  "domainNotification_zero": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "$DOMAIN$ で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "ブラウザ全体で開けるタブは $COUNT$ 個までです。",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

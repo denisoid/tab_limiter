@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Limita las pestañas abiertas en todo el navegador y por sitio web"
+  },
+  "optionsTitle": {
+    "message": "Opciones de Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Máx. pestañas"
+  },
+  "behavior": {
+    "message": "Acción"
+  },
+  "useGlobal": {
+    "message": "Usar ajuste global"
+  },
+  "blockNew": {
+    "message": "Bloquear pestaña nueva"
+  },
+  "closeOldest": {
+    "message": "Cerrar la más antigua"
+  },
+  "noLimit": {
+    "message": "Sin límite"
+  },
+  "allSettings": {
+    "message": "Todos los ajustes"
+  },
+  "domainLimit": {
+    "message": "Límite del dominio"
+  },
+  "decreaseLimit": {
+    "message": "Reducir límite de pestañas"
+  },
+  "increaseLimit": {
+    "message": "Aumentar límite de pestañas"
+  },
+  "removeLimit": {
+    "message": "Quitar límite de pestañas"
+  },
+  "setOne": {
+    "message": "Establecer límite de una pestaña"
+  },
+  "settingsError": {
+    "message": "No se pudieron abrir los ajustes. Inténtalo de nuevo."
+  },
+  "saveError": {
+    "message": "No se pudo guardar el cambio. Inténtalo de nuevo."
+  },
+  "reloadError": {
+    "message": "No se pudo recargar la regla. Vuelve a abrir la ventana emergente."
+  },
+  "loadError": {
+    "message": "No se pudieron cargar los ajustes del dominio. Vuelve a abrir la ventana emergente."
+  },
+  "websitesOnly": {
+    "message": "Los límites de dominio están disponibles en pestañas de sitios web."
+  },
+  "inheritedRule": {
+    "message": "Esta regla también se aplica a $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Límite global de pestañas:"
+  },
+  "unlimitedHint": {
+    "message": "0 = sin límite"
+  },
+  "globalBehavior": {
+    "message": "Acción global:"
+  },
+  "addDomain": {
+    "message": "Añadir límite de dominio"
+  },
+  "domain": {
+    "message": "Dominio"
+  },
+  "domains": {
+    "message": "Dominios"
+  },
+  "globalShort": {
+    "message": "Global"
+  },
+  "blockShort": {
+    "message": "Bloquear nueva"
+  },
+  "closeShort": {
+    "message": "Cerrar más antigua"
+  },
+  "showBadge": {
+    "message": "Mostrar distintivo (pestañas restantes para el dominio actual)"
+  },
+  "restoreInherited": {
+    "message": "Restaurar límite heredado"
+  },
+  "addRule": {
+    "message": "Añadir regla de dominio"
+  },
+  "removeRule": {
+    "message": "Eliminar regla de dominio"
+  },
+  "decreaseValue": {
+    "message": "Reducir valor"
+  },
+  "increaseValue": {
+    "message": "Aumentar valor"
+  },
+  "domainNotification": {
+    "message": "Solo puedes abrir $COUNT$ pestañas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Puedes tener un máximo de $COUNT$ pestañas abiertas en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "No se pudo actualizar la regla del dominio."
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "browserLanguage": {
+    "message": "Igual que el navegador"
+  },
+  "domainNotification_zero": {
+    "message": "Solo puedes abrir $COUNT$ pestañas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Puedes tener un máximo de $COUNT$ pestañas abiertas en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Solo puedes abrir $COUNT$ pestaña de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Puedes tener un máximo de $COUNT$ pestaña abierta en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Solo puedes abrir $COUNT$ pestañas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Puedes tener un máximo de $COUNT$ pestañas abiertas en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Solo puedes abrir $COUNT$ pestañas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Puedes tener un máximo de $COUNT$ pestañas abiertas en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Solo puedes abrir $COUNT$ pestañas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Puedes tener un máximo de $COUNT$ pestañas abiertas en todo el navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Обмежуйте кількість відкритих вкладок загалом і для окремих сайтів"
+  },
+  "optionsTitle": {
+    "message": "Налаштування Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Макс. вкладок"
+  },
+  "behavior": {
+    "message": "Дія"
+  },
+  "useGlobal": {
+    "message": "Загальне налаштування"
+  },
+  "blockNew": {
+    "message": "Блокувати нову вкладку"
+  },
+  "closeOldest": {
+    "message": "Закривати найстарішу"
+  },
+  "noLimit": {
+    "message": "Без ліміту"
+  },
+  "allSettings": {
+    "message": "Усі налаштування"
+  },
+  "domainLimit": {
+    "message": "Ліміт для домену"
+  },
+  "decreaseLimit": {
+    "message": "Зменшити ліміт вкладок"
+  },
+  "increaseLimit": {
+    "message": "Збільшити ліміт вкладок"
+  },
+  "removeLimit": {
+    "message": "Прибрати ліміт вкладок"
+  },
+  "setOne": {
+    "message": "Установити ліміт в одну вкладку"
+  },
+  "settingsError": {
+    "message": "Не вдалося відкрити налаштування. Спробуйте ще раз."
+  },
+  "saveError": {
+    "message": "Не вдалося зберегти зміну. Спробуйте ще раз."
+  },
+  "reloadError": {
+    "message": "Не вдалося оновити правило. Відкрийте спливне вікно ще раз."
+  },
+  "loadError": {
+    "message": "Не вдалося завантажити налаштування домену. Відкрийте спливне вікно ще раз."
+  },
+  "websitesOnly": {
+    "message": "Ліміти для доменів доступні на вкладках із вебсайтами."
+  },
+  "inheritedRule": {
+    "message": "Це правило також діє для $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Загальний ліміт вкладок:"
+  },
+  "unlimitedHint": {
+    "message": "0 = без ліміту"
+  },
+  "globalBehavior": {
+    "message": "Загальна дія:"
+  },
+  "addDomain": {
+    "message": "Додати ліміт для домену"
+  },
+  "domain": {
+    "message": "Домен"
+  },
+  "domains": {
+    "message": "Домени"
+  },
+  "globalShort": {
+    "message": "Загальна"
+  },
+  "blockShort": {
+    "message": "Блокувати нову"
+  },
+  "closeShort": {
+    "message": "Закривати найстарішу"
+  },
+  "showBadge": {
+    "message": "Показувати індикатор (залишок вкладок для поточного домену)"
+  },
+  "restoreInherited": {
+    "message": "Відновити успадкований ліміт"
+  },
+  "addRule": {
+    "message": "Додати правило для домену"
+  },
+  "removeRule": {
+    "message": "Видалити правило для домену"
+  },
+  "decreaseValue": {
+    "message": "Зменшити значення"
+  },
+  "increaseValue": {
+    "message": "Збільшити значення"
+  },
+  "domainNotification": {
+    "message": "Можна відкрити лише $COUNT$ вкладки сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Не вдалося оновити правило для домену."
+  },
+  "language": {
+    "message": "Мова"
+  },
+  "browserLanguage": {
+    "message": "Як у браузері"
+  },
+  "domainNotification_zero": {
+    "message": "Можна відкрити лише $COUNT$ вкладки сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Можна відкрити лише $COUNT$ вкладку сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладку.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Можна відкрити лише $COUNT$ вкладки сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Можна відкрити лише $COUNT$ вкладки сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладки.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Можна відкрити лише $COUNT$ вкладок сайту $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "У браузері можна відкрити не більше ніж $COUNT$ вкладок.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

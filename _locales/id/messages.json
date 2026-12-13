@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Batasi tab terbuka di seluruh browser dan per situs web"
+  },
+  "optionsTitle": {
+    "message": "Pengaturan Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Maks. tab"
+  },
+  "behavior": {
+    "message": "Tindakan"
+  },
+  "useGlobal": {
+    "message": "Gunakan pengaturan global"
+  },
+  "blockNew": {
+    "message": "Blokir tab baru"
+  },
+  "closeOldest": {
+    "message": "Tutup tab terlama"
+  },
+  "noLimit": {
+    "message": "Tanpa batas"
+  },
+  "allSettings": {
+    "message": "Semua pengaturan"
+  },
+  "domainLimit": {
+    "message": "Batas domain"
+  },
+  "decreaseLimit": {
+    "message": "Kurangi batas tab"
+  },
+  "increaseLimit": {
+    "message": "Tambah batas tab"
+  },
+  "removeLimit": {
+    "message": "Hapus batas tab"
+  },
+  "setOne": {
+    "message": "Tetapkan batas satu tab"
+  },
+  "settingsError": {
+    "message": "Tidak dapat membuka pengaturan. Coba lagi."
+  },
+  "saveError": {
+    "message": "Tidak dapat menyimpan perubahan. Coba lagi."
+  },
+  "reloadError": {
+    "message": "Tidak dapat memuat ulang aturan. Buka kembali popup untuk mencoba lagi."
+  },
+  "loadError": {
+    "message": "Tidak dapat memuat pengaturan domain. Buka kembali popup untuk mencoba lagi."
+  },
+  "websitesOnly": {
+    "message": "Batas domain tersedia pada tab situs web."
+  },
+  "inheritedRule": {
+    "message": "Aturan ini juga berlaku untuk $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Batas tab global:"
+  },
+  "unlimitedHint": {
+    "message": "0 = tanpa batas"
+  },
+  "globalBehavior": {
+    "message": "Tindakan global:"
+  },
+  "addDomain": {
+    "message": "Tambahkan batas domain"
+  },
+  "domain": {
+    "message": "Domain"
+  },
+  "domains": {
+    "message": "Domain"
+  },
+  "globalShort": {
+    "message": "Global"
+  },
+  "blockShort": {
+    "message": "Blokir tab baru"
+  },
+  "closeShort": {
+    "message": "Tutup tab terlama"
+  },
+  "showBadge": {
+    "message": "Tampilkan lencana (sisa tab untuk domain saat ini)"
+  },
+  "restoreInherited": {
+    "message": "Pulihkan batas yang diwarisi"
+  },
+  "addRule": {
+    "message": "Tambahkan aturan domain"
+  },
+  "removeRule": {
+    "message": "Hapus aturan domain"
+  },
+  "decreaseValue": {
+    "message": "Kurangi nilai"
+  },
+  "increaseValue": {
+    "message": "Tambah nilai"
+  },
+  "domainNotification": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Tidak dapat memperbarui aturan domain."
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "browserLanguage": {
+    "message": "Sesuai bahasa browser"
+  },
+  "domainNotification_zero": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Anda hanya dapat membuka $COUNT$ tab dari $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Anda dapat membuka maksimal $COUNT$ tab di seluruh browser.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}

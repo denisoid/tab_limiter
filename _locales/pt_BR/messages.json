@@ -1,0 +1,257 @@
+{
+  "extensionName": {
+    "message": "Tab Limiter"
+  },
+  "extensionDescription": {
+    "message": "Limite as abas abertas em todo o navegador e por site"
+  },
+  "optionsTitle": {
+    "message": "Opções do Tab Limiter"
+  },
+  "maxTabs": {
+    "message": "Máx. de abas"
+  },
+  "behavior": {
+    "message": "Ação"
+  },
+  "useGlobal": {
+    "message": "Usar configuração global"
+  },
+  "blockNew": {
+    "message": "Bloquear nova aba"
+  },
+  "closeOldest": {
+    "message": "Fechar a mais antiga"
+  },
+  "noLimit": {
+    "message": "Sem limite"
+  },
+  "allSettings": {
+    "message": "Todas as configurações"
+  },
+  "domainLimit": {
+    "message": "Limite do domínio"
+  },
+  "decreaseLimit": {
+    "message": "Diminuir limite de abas"
+  },
+  "increaseLimit": {
+    "message": "Aumentar limite de abas"
+  },
+  "removeLimit": {
+    "message": "Remover limite de abas"
+  },
+  "setOne": {
+    "message": "Definir limite de uma aba"
+  },
+  "settingsError": {
+    "message": "Não foi possível abrir as configurações. Tente novamente."
+  },
+  "saveError": {
+    "message": "Não foi possível salvar a alteração. Tente novamente."
+  },
+  "reloadError": {
+    "message": "Não foi possível recarregar a regra. Reabra a janela da extensão."
+  },
+  "loadError": {
+    "message": "Não foi possível carregar as configurações do domínio. Reabra a janela da extensão."
+  },
+  "websitesOnly": {
+    "message": "Os limites de domínio estão disponíveis em abas de sites."
+  },
+  "inheritedRule": {
+    "message": "Esta regra também se aplica a $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "globalLimit": {
+    "message": "Limite global de abas:"
+  },
+  "unlimitedHint": {
+    "message": "0 = sem limite"
+  },
+  "globalBehavior": {
+    "message": "Ação global:"
+  },
+  "addDomain": {
+    "message": "Adicionar limite de domínio"
+  },
+  "domain": {
+    "message": "Domínio"
+  },
+  "domains": {
+    "message": "Domínios"
+  },
+  "globalShort": {
+    "message": "Global"
+  },
+  "blockShort": {
+    "message": "Bloquear nova"
+  },
+  "closeShort": {
+    "message": "Fechar mais antiga"
+  },
+  "showBadge": {
+    "message": "Mostrar indicador (abas restantes para o domínio atual)"
+  },
+  "restoreInherited": {
+    "message": "Restaurar limite herdado"
+  },
+  "addRule": {
+    "message": "Adicionar regra de domínio"
+  },
+  "removeRule": {
+    "message": "Remover regra de domínio"
+  },
+  "decreaseValue": {
+    "message": "Diminuir valor"
+  },
+  "increaseValue": {
+    "message": "Aumentar valor"
+  },
+  "domainNotification": {
+    "message": "Você só pode abrir $COUNT$ abas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification": {
+    "message": "Você pode manter no máximo $COUNT$ abas abertas em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "updateRuleError": {
+    "message": "Não foi possível atualizar a regra do domínio."
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "browserLanguage": {
+    "message": "Mesmo idioma do navegador"
+  },
+  "domainNotification_zero": {
+    "message": "Você só pode abrir $COUNT$ abas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_zero": {
+    "message": "Você pode manter no máximo $COUNT$ abas abertas em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_one": {
+    "message": "Você só pode abrir $COUNT$ aba de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_one": {
+    "message": "Você pode manter no máximo $COUNT$ aba aberta em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_two": {
+    "message": "Você só pode abrir $COUNT$ abas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_two": {
+    "message": "Você pode manter no máximo $COUNT$ abas abertas em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_few": {
+    "message": "Você só pode abrir $COUNT$ abas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_few": {
+    "message": "Você pode manter no máximo $COUNT$ abas abertas em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "domainNotification_many": {
+    "message": "Você só pode abrir $COUNT$ abas de $DOMAIN$.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "count": {
+        "content": "$2",
+        "example": "3"
+      }
+    }
+  },
+  "globalNotification_many": {
+    "message": "Você pode manter no máximo $COUNT$ abas abertas em todo o navegador.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  }
+}
