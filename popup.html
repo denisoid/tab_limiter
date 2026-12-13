@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <title>Tab Limiter</title>
+    <link rel="stylesheet" href="popup.css">
+    <script defer src="domain-rules.js"></script>
+    <script defer src="popup.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Tab Limiter</h1>
+        <p id="message" role="status"></p>
+        <section id="editor" hidden aria-label="Domain limit">
+            <strong id="domain"></strong>
+            <div class="domain-field">
+                <label for="max-tabs">Max tabs</label>
+                <div class="num-stepper">
+                    <button id="decrease" type="button" aria-label="Decrease tab limit">−</button>
+                    <input id="max-tabs" type="number" min="1" required>
+                    <span id="unlimited" role="status">No limit set</span>
+                    <button id="increase" type="button" aria-label="Increase tab limit">+</button>
+                </div>
+            </div>
+            <label id="behavior" class="domain-field">Behavior
+                <select id="action">
+                    <option value="">Use global setting</option>
+                    <option value="block">Block new tab</option>
+                    <option value="close_oldest">Close oldest tab</option>
+                </select>
+            </label>
+        </section>
+        <p id="error" role="status"></p>
+    </main>
+    <footer><a href="options.html" id="options">All settings</a></footer>
+</body>
+</html>

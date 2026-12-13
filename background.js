@@ -1,41 +1,9 @@
-const LimitAction = Object.freeze({ BLOCK: "block", CLOSE_OLDEST: "close_oldest" });
+importScripts("domain-rules.js");
 
 const actionApi = chrome.action || chrome.browserAction;
 
-
-function normalizeHostnameFromUrl(url) {
-    try {
-        const u = new URL(url);
-        return (u.hostname || "").toLowerCase();
-    } catch (_) {
-        return "";
-    }
-}
-
-function hostnameMatchesDomain(hostname, domain) {
-    hostname = (hostname || "").toLowerCase();
-    domain = (domain || "").toLowerCase();
-    return hostname === domain || hostname.endsWith("." + domain);
-}
-
-function getBestMatchingDomain(hostname, domainsObj) {
-    let best = null;
-    for (const d in (domainsObj || {})) {
-        if (hostnameMatchesDomain(hostname, d)) {
-            if (!best || d.length > best.length) best = d;
-        }
-    }
-    return best;
-}
-
 function getUrlPatterns(domain) {
     return [`*://${domain}/*`, `*://*.${domain}/*`];
-}
-
-// entry: number (legacy) | { maxTabs, action: LimitAction.* | null }
-function getDomainConfig(entry) {
-    if (typeof entry === "number") return { maxTabs: entry, action: null };
-    return entry || { maxTabs: 1, action: null };
 }
 
 // null = use global
@@ -43,75 +11,81 @@ function getEffectiveAction(domainAction, globalAction) {
     return domainAction ?? globalAction ?? LimitAction.BLOCK;
 }
 
-function setBadge(tabId, text, color) {
-    if (!actionApi) return;
-    actionApi.setBadgeText({tabId, text: text || ""}).catch(() => {});
-    if (color && actionApi.setBadgeBackgroundColor) {
-        actionApi.setBadgeBackgroundColor({tabId, color}).catch(() => {});
+async function queryCountedTabs(domain, domains) {
+    const tabs = await chrome.tabs.query({url: getUrlPatterns(domain)});
+    if (!Object.values(domains).some(entry => getDomainConfig(entry).maxTabs === 0)) return tabs;
+    return tabs.filter(tab => getDomainLimit(normalizeHostnameFromUrl(tab.url), domains));
+}
+
+async function refreshBadges(allTabs) {
+    try {
+        const [{domains: storedDomains, showBadge}, tabs] = await Promise.all([
+            chrome.storage.sync.get({domains: {}, showBadge: false}),
+            chrome.tabs.query(allTabs ? {} : {active: true}),
+        ]);
+
+        const domains = normalizeDomainRules(storedDomains);
+        const countedTabs = new Map();
+        // One tab may close during refresh. Let the other badge writes finish.
+        await Promise.allSettled(tabs.map(async tab => {
+            const tabId = tab.id;
+            const limit = showBadge && getDomainLimit(normalizeHostnameFromUrl(tab.url), domains);
+            if (!limit) {
+                await actionApi.setBadgeText({tabId, text: ""});
+                return;
+            }
+
+            if (!countedTabs.has(limit.domain)) {
+                countedTabs.set(limit.domain, queryCountedTabs(limit.domain, domains));
+            }
+            const matchingTabs = await countedTabs.get(limit.domain);
+            const left = Math.max(0, limit.maxTabs - matchingTabs.length);
+            await actionApi.setBadgeBackgroundColor({tabId, color: left === 0 ? "#d93025" : "#1a73e8"});
+            await actionApi.setBadgeText({tabId, text: left > 9 ? "9+" : String(left)});
+        }));
+    } catch (error) {
+        console.debug("Could not refresh tab badges:", error);
     }
 }
 
-function clearBadge(tabId) {
-    setBadge(tabId, "");
+let badgeRefresh = null;
+let badgeRefreshPending = false;
+let refreshAllTabs = false;
+
+async function drainBadgeRefreshes() {
+    while (badgeRefreshPending) {
+        const allTabs = refreshAllTabs;
+        badgeRefreshPending = refreshAllTabs = false;
+        await refreshBadges(allTabs);
+    }
+    badgeRefresh = null;
 }
 
-function updateBadgeForActiveTab() {
-    chrome.storage.sync.get({domains: {}, showBadge: false}, ({domains, showBadge}) => {
-
-        if (!showBadge) {
-            chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
-                const t = tabs && tabs[0];
-                if (t && typeof t.id === "number") clearBadge(t.id);
-            });
-            return;
-        }
-
-        chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
-            const activeTab = tabs && tabs[0];
-            if (!activeTab || typeof activeTab.id !== "number") return;
-
-            const hostname = normalizeHostnameFromUrl(activeTab.url);
-            if (!hostname) {
-                clearBadge(activeTab.id);
-                return;
-            }
-
-            const matchedDomain = getBestMatchingDomain(hostname, domains);
-            if (!matchedDomain) {
-                clearBadge(activeTab.id);
-                return;
-            }
-
-            const cfg = getDomainConfig(domains[matchedDomain]);
-
-            chrome.tabs.query({url: getUrlPatterns(matchedDomain)}, (matchedTabs) => {
-                const openCount = (matchedTabs || []).length;
-                let left = cfg.maxTabs - openCount;
-                if (left < 0) left = 0;
-
-                const text = left > 9 ? "9+" : String(left);
-                setBadge(activeTab.id, text, left === 0 ? "#d93025" : "#1a73e8");
-            });
-        });
-    });
+function updateBadges(allTabs = false) {
+    // A previous refresh must finish writing before a new one can clear stale badges.
+    badgeRefreshPending = true;
+    refreshAllTabs ||= allTabs;
+    badgeRefresh ??= drainBadgeRefreshes();
+    return badgeRefresh;
 }
 
 chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
     if (!changeInfo.url) return;
+    updateBadges();
 
-    chrome.storage.sync.get({domains: {}, limitAction: LimitAction.BLOCK}, ({domains, limitAction}) => {
+    chrome.storage.sync.get({domains: {}, limitAction: LimitAction.BLOCK}, ({domains: storedDomains, limitAction}) => {
         const hostname = normalizeHostnameFromUrl(changeInfo.url);
         if (!hostname) return;
 
-        const matchedDomain = getBestMatchingDomain(hostname, domains);
-        if (!matchedDomain) return;
+        const domains = normalizeDomainRules(storedDomains);
+        const limit = getDomainLimit(hostname, domains);
+        if (!limit) return;
 
-        const cfg = getDomainConfig(domains[matchedDomain]);
-        const maxTabs = cfg.maxTabs;
-        const action = getEffectiveAction(cfg.action, limitAction);
+        const {domain, maxTabs} = limit;
+        const action = getEffectiveAction(limit.action, limitAction);
 
-        chrome.tabs.query({url: getUrlPatterns(matchedDomain)}, (tabs) => {
-            if ((tabs || []).length > maxTabs) {
+        queryCountedTabs(domain, domains).then(tabs => {
+            if (tabs.length > maxTabs) {
                 if (action === LimitAction.CLOSE_OLDEST) {
                     const sorted = [...tabs].sort((a, b) => a.index - b.index);
                     const oldest = sorted.find(t => t.id !== tabId) || sorted[0];
@@ -128,20 +102,18 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
                             " tab" +
                             (maxTabs > 1 ? "s" : "") +
                             " from " +
-                            matchedDomain,
+                            domain,
                     });
                 }
-            } else {
-                updateBadgeForActiveTab();
             }
-        });
+        }).catch(console.error);
     });
 });
 
-chrome.tabs.onActivated.addListener(() => updateBadgeForActiveTab());
-chrome.tabs.onRemoved.addListener(() => updateBadgeForActiveTab());
+chrome.tabs.onActivated.addListener(() => updateBadges());
+chrome.tabs.onRemoved.addListener(() => updateBadges());
 chrome.tabs.onCreated.addListener((tab) => {
-    updateBadgeForActiveTab();
+    updateBadges();
 
     chrome.storage.sync.get({totalLimit: 0, limitAction: LimitAction.BLOCK}, ({totalLimit, limitAction}) => {
         if (!totalLimit || totalLimit < 1) return;
@@ -171,15 +143,41 @@ chrome.tabs.onCreated.addListener((tab) => {
         });
     });
 });
-chrome.windows.onFocusChanged?.addListener(() => updateBadgeForActiveTab());
+chrome.windows.onFocusChanged?.addListener(() => updateBadges());
 
 chrome.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync") return;
-    if (changes.domains || changes.showBadge || changes.totalLimit) updateBadgeForActiveTab();
+    if (changes.domains || changes.showBadge) updateBadges(true);
 });
 
-chrome.action.onClicked.addListener(() => {
-    chrome.runtime.openOptionsPage();
+// Serialize edits from the popup and Options, which share one storage key.
+let domainWrites = Promise.resolve();
+
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type !== "edit-domain-rule") return;
+
+    const {changes} = message;
+    const domain = normalizeHostname(message.domain);
+    const write = domainWrites.then(async () => {
+        const {domains: storedDomains} = await chrome.storage.sync.get({domains: {}});
+        const domains = normalizeDomainRules(storedDomains);
+        if (changes === null || changes.maxTabs === 0) {
+            delete domains[domain];
+            if (changes !== null && getDomainLimit(domain, domains)) {
+                domains[domain] = {maxTabs: 0, action: null};
+            }
+        } else {
+            domains[domain] = {...getDomainConfig(domains[domain]), ...changes};
+        }
+        await chrome.storage.sync.set({domains: {...domains}});
+    });
+
+    domainWrites = write.catch(() => {});
+    write.then(async () => {
+        await updateBadges(true);
+        sendResponse({ok: true});
+    }, error => sendResponse({error: error.message}));
+    return true;
 });
 
-updateBadgeForActiveTab();
+updateBadges(true);

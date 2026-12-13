@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Limiter",
-  "version": "0.3",
+  "version": "0.4",
   "description": "Limit open tabs globally and per domain",
   "permissions": [
     "tabs",
@@ -17,6 +17,7 @@
     "32": "favicon-32x32.png"
   },
   "action": {
+    "default_popup": "popup.html",
     "default_icon": {
       "16": "favicon-16x16.png",
       "32": "favicon-32x32.png"

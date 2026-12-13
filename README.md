@@ -24,8 +24,9 @@ Optionally show a badge on the extension icon with the number of tabs you can st
 ## How to use
 
 1. [Install the extension](https://chrome.google.com/webstore/detail/tab-limiter/ahifadmfdpgnjkchbmoafedinacdfomc)
-2. Click the extension icon to open the Options page.
-3. Optionally set a **global tab limit** to cap the total number of open tabs.
-4. Choose the **global behavior** when a limit is reached: block the new tab or close the oldest one.
-5. Add a domain (e.g. `example.com`) and set the maximum number of allowed tabs. Optionally override the behavior per domain.
-6. Browse normally — Tab Limiter will enforce your limits automatically.
+2. Click the extension icon to set, edit, or remove the limit for the current site. The popup shows the matching rule, including a parent-domain rule when one applies.
+3. Select **All settings** to manage global settings and other domains.
+4. Optionally set a **global tab limit** to cap the total number of open tabs.
+5. Choose the **global behavior** when a limit is reached: block the new tab or close the oldest one.
+6. Add a domain (e.g. `example.com`) and set the maximum number of allowed tabs. Optionally override the behavior per domain.
+7. Browse normally — Tab Limiter will enforce your limits automatically.
